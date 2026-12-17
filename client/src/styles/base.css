@@ -1,0 +1,151 @@
+/* Spendly — dark, minimal, Apple "Liquid Glass" (same design as the amz-intern guide).
+   True black, no color washes. The glass is almost clear: a 2–3 % fill, a light blur,
+   and a specular rim (bright top-left, soft bottom-right) that gives it shape.
+   No yellow in the interface. "Current / primary" = system blue. */
+
+:root {
+  color-scheme: dark;
+  --black: #000000;
+  --text: #f5f5f7;
+  --muted: #8e8e93;
+  --faint: #636366;
+  --blue: #0a84ff;
+  --green: #30d158;
+  --red: #ff453a;
+  --orange: #ff9f0a;
+  --teal: #40c8e0;
+  --indigo: #5e5ce6;
+  --purple: #bf5af2;
+  --pink: #ff375f;
+  --gray: #98989d;
+  --hairline: rgba(255, 255, 255, 0.08);
+
+  /* glass material: clear fill, light blur, the light lives on the rim */
+  --glass-fill: rgba(255, 255, 255, 0.025);
+  --glass-fill-hover: rgba(255, 255, 255, 0.07);
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --glass-rim: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.14) 22%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0.06) 78%,
+    rgba(255, 255, 255, 0.26) 100%);
+  --glass-shine:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.05),
+    inset 1px 0 1px rgba(255, 255, 255, 0.05),
+    inset -1px 0 1px rgba(255, 255, 255, 0.03),
+    inset 0 0 20px rgba(255, 255, 255, 0.025),
+    inset 0 -18px 36px -24px rgba(255, 255, 255, 0.07);
+  --glass-lift: 0 14px 40px rgba(0, 0, 0, 0.55);
+  --glass-blur: blur(12px) saturate(170%) brightness(1.08);
+
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --gap: 14px;
+  --sidebar: 248px;
+  --topbar: 48px;
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.modal-open { overflow: hidden; }
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+::selection { background: rgba(10, 132, 255, 0.45); }
+
+h1, h2, h3, h4 { letter-spacing: -0.015em; line-height: 1.2; margin: 0; font-weight: 600; }
+p { margin: 0; }
+b, strong { font-weight: 600; }
+code { font-family: var(--mono); font-size: 0.86em; background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 6px; }
+
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.positive { color: var(--green); }
+.negative { color: var(--red); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---------- glass surfaces ---------- */
+.glass, .glass-static {
+  background: var(--glass-fill);
+  border: 1px solid transparent;
+  box-shadow: var(--glass-shine);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.glass { position: relative; }
+
+/* The specular rim: a 1px gradient ring drawn with a mask, so it follows any border radius. */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Pointer light: a soft highlight that follows the mouse (see hooks/usePointerLight.js). */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(var(--light-size, 300px) circle at var(--mx, 50%) var(--my, -200%), rgba(255, 255, 255, var(--light-alpha, 0.06)), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.glass.lit::before { opacity: 1; }
+.btn.glass, .icon-button.glass { --light-size: 70px; --light-alpha: 0.22; }
+#topbar { --light-size: 220px; --light-alpha: 0.09; }
+
+/* ---------- color helpers for categories ---------- */
+.color-green { --c: var(--green); }
+.color-teal { --c: var(--teal); }
+.color-blue { --c: var(--blue); }
+.color-indigo { --c: var(--indigo); }
+.color-purple { --c: var(--purple); }
+.color-pink { --c: var(--pink); }
+.color-red { --c: var(--red); }
+.color-orange { --c: var(--orange); }
+.color-gray { --c: var(--gray); }
+
+.stroke-green { stroke: var(--green); }
+.stroke-teal { stroke: var(--teal); }
+.stroke-blue { stroke: var(--blue); }
+.stroke-indigo { stroke: var(--indigo); }
+.stroke-purple { stroke: var(--purple); }
+.stroke-pink { stroke: var(--pink); }
+.stroke-red { stroke: var(--red); }
+.stroke-orange { stroke: var(--orange); }
+.stroke-gray { stroke: var(--gray); }
+
+.tone-text-good { color: var(--green); }
+.tone-text-warning { color: var(--orange); }
+.tone-text-over { color: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
