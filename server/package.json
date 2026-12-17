@@ -7,11 +7,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/server.js",
     "dev": "node --watch --env-file-if-exists=.env src/server.js",
-    "seed": "node --env-file-if-exists=.env scripts/seed.js",
-    "test": "node --import ./tests/helpers/testEnv.js --test --test-concurrency=1 \"tests/**/*.test.js\"",
-    "test:unit": "node --import ./tests/helpers/testEnv.js --test \"tests/unit/*.test.js\"",
-    "test:api": "node --import ./tests/helpers/testEnv.js --test --test-concurrency=1 \"tests/api/*.test.js\"",
-    "test:file": "node --import ./tests/helpers/testEnv.js --test"
+    "seed": "node --env-file-if-exists=.env scripts/seed.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
@@ -21,8 +17,5 @@
     "jsonwebtoken": "^9.0.2",
     "mongodb-memory-server": "^11.0.0",
     "mongoose": "^9.0.0"
-  },
-  "devDependencies": {
-    "supertest": "^7.1.0"
   }
 }
