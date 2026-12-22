@@ -52,7 +52,7 @@ It already has six months of example data. You can also create your own account.
 
 ## Deploy for free (Vercel + MongoDB Atlas)
 
-This repo is configured (`vercel.json` + `api/index.js`) to run both the React frontend and the Express API in a single free **Vercel** project:
+This repo is configured (`vercel.json` using Vercel Services + `server/src/vercel.js`) to run both the React/Vite `client` and the Express `server` in a single free **Vercel** project:
 
 1. Create a free cluster on **[MongoDB Atlas](https://www.mongodb.com/atlas)** (M0 tier), add a database user, allow access from `0.0.0.0/0` in **Network Access**, and copy your `MONGO_URI`.
 2. Open **[Vercel](https://vercel.com)**, click **Add New → Project**, and import this GitHub repository (leave **Root Directory** at the project root).
