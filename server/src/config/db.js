@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import { logger } from '../utils/logger.js';
 
 // Keeps the in-memory server (if we started one) so we can stop it later.
@@ -12,10 +11,13 @@ let memoryServer = null;
  * Returns true when the in-memory database is used.
  */
 export async function connectDb(uri) {
+  if (mongoose.connection.readyState === 1) return Boolean(memoryServer);
+
   let finalUri = uri;
   const useMemory = !uri;
 
   if (useMemory) {
+    const { MongoMemoryServer } = await import('mongodb-memory-server');
     memoryServer = await MongoMemoryServer.create();
     finalUri = memoryServer.getUri('spendly');
   }
