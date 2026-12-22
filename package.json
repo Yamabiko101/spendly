@@ -9,6 +9,8 @@
   ],
   "scripts": {
     "dev": "concurrently --names server,client --prefix-colors blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start:prod": "npm start -w server",
     "seed": "npm run seed -w server",
     "setup": "node scripts/setup.mjs",
     "start": "node scripts/setup.mjs && npm run dev"

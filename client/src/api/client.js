@@ -1,6 +1,7 @@
 // The ONE place that calls fetch(). Every api/*.js file uses request().
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+const rawApiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000/api' : '/api');
+const API_URL = rawApiUrl.replace(/\/+$/, '');
 const TOKEN_KEY = 'spendly.token';
 
 // An error from the API, with the server's message, details and request id.

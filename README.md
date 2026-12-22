@@ -50,6 +50,15 @@ It already has six months of example data. You can also create your own account.
 
 > The demo data is reset every time you start the app.
 
+## Deploy for free (Render + MongoDB Atlas)
+
+This repo includes a `render.yaml` Blueprint that deploys both the React frontend and the Express API as a single free Render Web Service:
+
+1. Create a free cluster on **[MongoDB Atlas](https://www.mongodb.com/atlas)** (M0 tier), add a database user, allow access from `0.0.0.0/0` in **Network Access**, and copy the connection string (`MONGO_URI`).
+2. Push this repo to GitHub, open **[Render](https://render.com)**, click **New → Blueprint**, and select your repository.
+3. Paste your `MONGO_URI` when prompted and click **Apply**. Render generates `JWT_SECRET` automatically and seeds the demo account (`demo@spendly.dev`) on the first boot.
+4. *(Optional)* If you prefer hosting the frontend separately on **Vercel**, import the repo with Root Directory `client` (`client/vercel.json` is already configured for SPA routes), set `VITE_API_URL=https://<your-render-app>.onrender.com/api` in Vercel, and set `CLIENT_ORIGIN=https://<your-vercel-app>.vercel.app` in Render.
+
 ## Problems?
 
 | What you see | What to do |

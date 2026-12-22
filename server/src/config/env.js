@@ -13,6 +13,7 @@ export const env = {
   jwtSecret: process.env.JWT_SECRET || '',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  autoSeedDemo: process.env.AUTO_SEED_DEMO === 'true',
   recurringJobMinutes: Number(process.env.RECURRING_JOB_MINUTES ?? 60),
   logRequests: process.env.LOG_REQUESTS !== 'false',
 };
