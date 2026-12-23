@@ -62,9 +62,7 @@ spendly/
 ├── client/             # React + Vite frontend
 ├── server/             # Express REST API, Mongoose models, auth, seed scripts
 ├── docs/screenshots/   # Product screenshots used in this README
-├── scripts/            # Cross-platform local setup script
-├── vercel.json         # Vercel Services config (Vite client + Express server)
-└── render.yaml         # Optional Render Blueprint config
+└── scripts/            # Cross-platform local setup script
 ```
 
 ---
@@ -94,22 +92,7 @@ You can also run Spendly on your own machine—only **[Node.js 22.12+](https://n
 
 The first start installs dependencies (~1 minute) and creates local `.env` files automatically. Press `Ctrl + C` in the terminal to stop.
 
-> **Note:** In the default in-memory mode, local demo data resets every time you restart the server. To persist data locally, set `MONGO_URI` in `server/.env` to a local MongoDB or MongoDB Atlas connection string, and run `npm run seed` once if you want the demo dataset loaded into it.
-
----
-
-## Deploy Your Own Instance
-
-Spendly is preconfigured for **Vercel** (`vercel.json` using Vercel Services + `server/src/vercel.js`) with **MongoDB Atlas**:
-
-1. Create a free **M0** cluster on **[MongoDB Atlas](https://www.mongodb.com/atlas)**, create a database user, allow access from `0.0.0.0/0` in **Network Access**, and copy your `MONGO_URI`.
-2. Import this repository in **[Vercel](https://vercel.com/new)** (keep **Root Directory** at `./`).
-3. Add two **Environment Variables**:
-   - `MONGO_URI` — your MongoDB Atlas connection string (ending in `/spendly?retryWrites=true&w=majority`)
-   - `JWT_SECRET` — any long random string
-4. Click **Deploy**. On the first request against an empty database, Spendly automatically creates the demo account (`demo@spendly.dev` / `demo1234`).
-
-*(A `render.yaml` Blueprint is also included if you prefer deploying on Render.)*
+> **Note:** In the default in-memory mode, local demo data resets every time you restart the server. To persist data locally, set `MONGO_URI` in `server/.env` to a local MongoDB connection string, and run `npm run seed` once if you want the demo dataset loaded into it.
 
 ---
 
