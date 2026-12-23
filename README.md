@@ -3,6 +3,8 @@
 A personal finance app to track your money: expenses, income, budgets, recurring payments,
 savings goals and shared bills with friends.
 
+**Live Demo:** https://spendly-gray-mu.vercel.app *(click **Try the demo account** or sign up)*
+
 ## What you can do
 
 - **Track expenses and income** with categories, tags and notes. Search and filter everything.
